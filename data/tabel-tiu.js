@@ -2,8 +2,6 @@
    Pembuat soal otomatis (js/gen-verbal.js) merangkai soal dari tabel ini.
    Menambah baris di sini langsung menambah variasi soal, tanpa mengubah kode.
 
-   analogi   : tiap hubungan berisi pasangan kata [A, B]. "ket" menjelaskan hubungan
-               ({a} dan {b} diganti kata). tunggal:true berarti B hanya cocok untuk satu A.
    silogisme : S = kelompok, A & B = keterangan (diawali kata kerja, agar bisa diberi "tidak"),
                G = kelompok lain yang sebagian anggotanya S, X = kelompok yang pasti bukan S.
    implikasi : p → q → r beserta ingkarannya (np, nq, nr).
@@ -11,54 +9,6 @@
 (function (root) {
   "use strict";
   var T = (root.CPNS.tabel = root.CPNS.tabel || {});
-
-  T.analogi = [
-    { rel: "alat-guna", ket: "{a} adalah alat untuk {b}", pasangan: [
-      ["GUNTING", "MEMOTONG"], ["PENA", "MENULIS"], ["SAPU", "MEMBERSIHKAN"], ["KOMPOR", "MEMASAK"], ["JARUM", "MENJAHIT"],
-      ["CANGKUL", "MENGGALI"], ["TIMBANGAN", "MENIMBANG"], ["KUAS", "MELUKIS"], ["PENGGARIS", "MENGGARIS"], ["KAMERA", "MEMOTRET"], ["TELESKOP", "MENEROPONG"]] },
-    { rel: "profesi-alat", ket: "{a} bekerja menggunakan {b}", pasangan: [
-      ["PETANI", "CANGKUL"], ["NELAYAN", "JALA"], ["PENJAHIT", "JARUM"], ["PELUKIS", "KUAS"], ["DOKTER", "STETOSKOP"],
-      ["TUKANG KAYU", "GERGAJI"], ["FOTOGRAFER", "KAMERA"], ["KOKI", "WAJAN"], ["PEMADAM KEBAKARAN", "SELANG"], ["PENEBANG", "KAPAK"]] },
-    { rel: "profesi-tempat", ket: "{a} bekerja di {b}", pasangan: [
-      ["GURU", "SEKOLAH"], ["HAKIM", "PENGADILAN"], ["PETANI", "SAWAH"], ["APOTEKER", "APOTEK"], ["PUSTAKAWAN", "PERPUSTAKAAN"],
-      ["MONTIR", "BENGKEL"], ["PERAWAT", "RUMAH SAKIT"], ["KOKI", "DAPUR"], ["DOSEN", "KAMPUS"], ["TELLER", "BANK"]] },
-    { rel: "pengemudi-kendaraan", tunggal: true, ket: "{a} mengemudikan {b}", pasangan: [
-      ["PILOT", "PESAWAT"], ["NAKHODA", "KAPAL"], ["MASINIS", "KERETA API"], ["SOPIR", "MOBIL"], ["KUSIR", "DELMAN"]] },
-    { rel: "bagian-keseluruhan", ket: "{a} adalah bagian dari {b}", pasangan: [
-      ["RODA", "MOBIL"], ["HALAMAN", "BUKU"], ["ATAP", "RUMAH"], ["DAHAN", "POHON"], ["LAYAR", "PERAHU"],
-      ["SENAR", "GITAR"], ["KELOPAK", "BUNGA"], ["TUTS", "PIANO"], ["SAYAP", "BURUNG"], ["PASAL", "UNDANG-UNDANG"]] },
-    { rel: "bahan-produk", ket: "{a} adalah bahan untuk membuat {b}", pasangan: [
-      ["KAYU", "MEJA"], ["TEPUNG", "ROTI"], ["KEDELAI", "TEMPE"], ["BENANG", "KAIN"], ["PASIR", "KACA"],
-      ["TEBU", "GULA"], ["KULIT", "SEPATU"], ["TANAH LIAT", "GENTING"], ["SUSU", "KEJU"], ["KARET", "BAN"]] },
-    { rel: "jenis-golongan", ket: "{a} termasuk golongan {b}", pasangan: [
-      ["MAWAR", "BUNGA"], ["ELANG", "BURUNG"], ["JATI", "POHON"], ["BESI", "LOGAM"], ["PAUS", "MAMALIA"],
-      ["BAYAM", "SAYURAN"], ["GITAR", "ALAT MUSIK"], ["BULU TANGKIS", "OLAHRAGA"], ["HIU", "IKAN"], ["KOBRA", "ULAR"]] },
-    { rel: "besaran-alatukur", tunggal: true, ket: "{a} diukur dengan {b}", pasangan: [
-      ["SUHU", "TERMOMETER"], ["TEKANAN UDARA", "BAROMETER"], ["GETARAN GEMPA", "SEISMOGRAF"], ["KELAJUAN", "SPIDOMETER"], ["MASSA", "NERACA"],
-      ["KUAT ARUS LISTRIK", "AMPEREMETER"], ["KELEMBAPAN UDARA", "HIGROMETER"], ["TEGANGAN LISTRIK", "VOLTMETER"], ["KECEPATAN ANGIN", "ANEMOMETER"]] },
-    { rel: "hewan-suara", tunggal: true, ket: "suara {a} disebut {b}", pasangan: [
-      ["ANJING", "MENGGONGGONG"], ["KUCING", "MENGEONG"], ["KUDA", "MERINGKIK"], ["KAMBING", "MENGEMBIK"], ["SAPI", "MELENGUH"],
-      ["HARIMAU", "MENGAUM"], ["AYAM JANTAN", "BERKOKOK"], ["ULAR", "MENDESIS"], ["BURUNG", "BERKICAU"]] },
-    { rel: "pencipta-karya", ket: "{a} menghasilkan {b}", pasangan: [
-      ["PELUKIS", "LUKISAN"], ["KOMPONIS", "LAGU"], ["PEMAHAT", "PATUNG"], ["PENYAIR", "PUISI"], ["SUTRADARA", "FILM"],
-      ["NOVELIS", "NOVEL"], ["PENENUN", "KAIN TENUN"], ["PERANCANG BUSANA", "PAKAIAN"]] },
-    { rel: "sebab-akibat", ket: "{a} menyebabkan {b}", pasangan: [
-      ["KUMAN", "PENYAKIT"], ["GEMPA", "KERUSAKAN"], ["HUJAN LEBAT", "BANJIR"], ["KEMARAU", "KEKERINGAN"], ["BEGADANG", "MENGANTUK"],
-      ["GESEKAN", "PANAS"], ["KELALAIAN", "KECELAKAAN"], ["LATIHAN", "MAHIR"]] },
-    { rel: "antonim", simetris: true, ket: "{a} berlawanan makna dengan {b}", pasangan: [
-      ["TINGGI", "RENDAH"], ["GELAP", "TERANG"], ["MAJU", "MUNDUR"], ["HULU", "HILIR"], ["AWAL", "AKHIR"],
-      ["KASAR", "HALUS"], ["PASANG", "SURUT"], ["RAJIN", "MALAS"], ["BOROS", "HEMAT"], ["LANGKA", "MELIMPAH"]] },
-    { rel: "sinonim", simetris: true, ket: "{a} bersinonim dengan {b}", pasangan: [
-      ["PANDAI", "PINTAR"], ["CEPAT", "LEKAS"], ["INDAH", "ELOK"], ["BOHONG", "DUSTA"], ["BENGIS", "KEJAM"],
-      ["LAPANG", "LUAS"], ["SENANG", "GEMBIRA"], ["MAKMUR", "SEJAHTERA"]] },
-    { rel: "provinsi-ibukota", tunggal: true, ket: "ibu kota {a} adalah {b}", pasangan: [
-      ["JAWA BARAT", "BANDUNG"], ["JAWA TENGAH", "SEMARANG"], ["JAWA TIMUR", "SURABAYA"], ["SUMATERA UTARA", "MEDAN"], ["SUMATERA BARAT", "PADANG"],
-      ["SULAWESI SELATAN", "MAKASSAR"], ["BALI", "DENPASAR"], ["KALIMANTAN BARAT", "PONTIANAK"], ["MALUKU", "AMBON"], ["RIAU", "PEKANBARU"],
-      ["ACEH", "BANDA ACEH"], ["SULAWESI UTARA", "MANADO"], ["NUSA TENGGARA TIMUR", "KUPANG"], ["NUSA TENGGARA BARAT", "MATARAM"], ["BANTEN", "SERANG"], ["PAPUA", "JAYAPURA"]] },
-    { rel: "tingkatan", ket: "{b} adalah tingkatan yang lebih kuat daripada {a}", pasangan: [
-      ["HANGAT", "PANAS"], ["SEJUK", "DINGIN"], ["REDUP", "GELAP"], ["GERIMIS", "HUJAN LEBAT"], ["BERJALAN", "BERLARI"],
-      ["BERBISIK", "BERTERIAK"], ["BUKIT", "GUNUNG"], ["TERSENYUM", "TERTAWA"]] }
-  ];
 
   T.silogisme = [
     { S: "peserta seleksi", A: "membawa kartu ujian", B: "diizinkan memasuki ruang ujian", G: "lulusan perguruan tinggi negeri", X: "pengantar peserta" },

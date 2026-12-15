@@ -7,7 +7,7 @@
 
   var ABJAD = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   /* porsi soal dari pembuat otomatis bila sebuah topik punya bank DAN pembuat otomatis */
-  var PORSI_GEN = { nasionalisme: 0.2, pilar: 0.4, bahasa: 0.3 };
+  var PORSI_GEN = { nasionalisme: 0.2, pilar: 0.3, bahasa: 0.3 };
 
   var E = (CPNS.engine = {});
 
@@ -85,12 +85,12 @@
     var out = { TWK: {}, TIU: {}, TKP: {} };
     if (cfg.mode === "simulasi") {
       CPNS.URUTAN.forEach(function (sub) {
-        CPNS.SUB[sub].topik.forEach(function (t) { var n = CPNS.jatah(t, cfg.kisi); if (n) out[sub][t.key] = n; });
+        CPNS.SUB[sub].topik.forEach(function (t) { out[sub][t.key] = t.n; });
       });
     } else if (cfg.mode === "sprint") {
       CPNS.URUTAN.forEach(function (sub) {
         var kantong = [];
-        CPNS.SUB[sub].topik.forEach(function (t) { for (var i = 0; i < CPNS.jatah(t, cfg.kisi); i++) kantong.push(t.key); });
+        CPNS.SUB[sub].topik.forEach(function (t) { for (var i = 0; i < t.n; i++) kantong.push(t.key); });
         rng.fork("sebar" + sub).sample(kantong, E.MODE.sprint.jatah[sub]).forEach(function (k) { out[sub][k] = (out[sub][k] || 0) + 1; });
       });
     } else {
@@ -185,7 +185,10 @@
         b.n += a.n; b.skor += a.skor; b.maks += a.maks; b.waktu += a.waktu;
       });
     });
-    var lemah = Object.keys(topik).filter(function (kt) { return topik[kt].n >= 3; }).map(function (kt) {
+    var lemah = Object.keys(topik).filter(function (kt) {
+      var p = kt.split("/");
+      return topik[kt].n >= 3 && CPNS.adaTopik(p[0], p[1]);   /* materi yang sudah dihapus dari kisi-kisi tidak disarankan */
+    }).map(function (kt) {
       var p = kt.split("/"), t = topik[kt];
       return { sub: p[0], key: p[1], persen: t.poin / t.maks, detik: t.waktu / t.n, n: t.n };
     }).sort(function (a, b) { return a.persen - b.persen; });
@@ -198,7 +201,7 @@
       return {
         sub: sub,
         topik: CPNS.SUB[sub].topik.map(function (t) {
-          return { key: t.key, nama: t.nama, n: t.n, n24: t.n24, bank: CPNS.bank.untuk(sub, t.key).length, gen: CPNS.gen.untuk(sub, t.key) };
+          return { key: t.key, nama: t.nama, n: t.n, bank: CPNS.bank.untuk(sub, t.key).length, gen: CPNS.gen.untuk(sub, t.key) };
         })
       };
     });

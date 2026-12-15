@@ -52,6 +52,7 @@ function periksa(s, nama) {
   return null;
 }
 for (const g of CPNS.gen.list) {
+  if (!CPNS.adaTopik(g.sub, g.topic)) lapor(g.key + ": materi '" + g.topic + "' tidak ada di kisi-kisi");
   const posisi = [0, 0, 0, 0, 0], unik = new Set();
   let gagal = 0, contoh = "";
   const t0 = Date.now();
@@ -69,7 +70,8 @@ for (const g of CPNS.gen.list) {
 }
 
 console.log("\nPaket simulasi");
-for (const kisi of ["2026", "2024"]) {
+{
+  const kisi = CPNS.KISI;
   for (let i = 0; i < 6; i++) {
     const p = CPNS.engine.susun({ mode: "simulasi", kode: "UJI" + kisi + i, kisi });
     const n = { TWK: 0, TIU: 0, TKP: 0 };
@@ -84,7 +86,7 @@ for (const kisi of ["2026", "2024"]) {
   }
   console.log("  ✓ kisi-kisi " + kisi + ": 6 paket, masing-masing 30 TWK + 35 TIU + 45 TKP");
 }
-const sp = CPNS.engine.susun({ mode: "sprint", kode: "UJISPRINT", kisi: "2026" });
+const sp = CPNS.engine.susun({ mode: "sprint", kode: "UJISPRINT", kisi: CPNS.KISI });
 if (sp.soal.length !== 22) lapor("sprint berisi " + sp.soal.length + " soal");
 else console.log("  ✓ sprint: 22 soal");
 

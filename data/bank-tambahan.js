@@ -7,8 +7,8 @@
    - id    : bebas, asal unik (misalnya "saya-001").
    - sub   : "TWK", "TIU", atau "TKP".
    - topic : TWK → nasionalisme | integritas | belanegara | pilar | bahasa
-             TIU → silogisme | induktif | analogi | analitis | berhitung | deret | pk | cerita
-                   | fig-serial | fig-analogi | fig-matriks | fig-beda
+             TIU → silogisme | induktif | analitis | berhitung | deret | pk | cerita
+                   | fig-serial | fig-analogi | fig-matriks
              TKP → pelayanan | jejaring | sosbud | tik | profesional | antiradikal
    - q     : teks soal. opts : tepat 5 pilihan, tanpa huruf A–E (huruf diberikan otomatis).
    - TWK/TIU memakai ans  : nomor pilihan yang benar, dihitung dari 0 (0 = pilihan pertama).

@@ -678,6 +678,159 @@ CPNS.bank.add([
     ],
     ans: 1,
     exp: "Pada kalimat pasif berpelaku orang pertama atau kedua, kata keterangan seperti “akan” diletakkan di depan pelaku dan pelaku langsung diikuti kata kerja tanpa awalan: “akan kami bahas”. Bentuk aktif yang baku adalah “Kami akan membahas …”."
+  },
+
+  /* ============ EMPAT KONSENSUS: NKRI DAN BHINNEKA TUNGGAL IKA (12) ============ */
+
+  {
+    id: "twk-pil-023", sub: "TWK", topic: "pilar",
+    q: "Pasal 18 UUD NRI Tahun 1945 memakai rumusan bahwa Negara Kesatuan Republik Indonesia “dibagi atas” daerah-daerah provinsi, bukan “terdiri atas” provinsi-provinsi. Makna pilihan rumusan tersebut adalah …",
+    opts: [
+      "setiap provinsi memiliki kedaulatan sendiri yang kemudian digabungkan menjadi kedaulatan negara",
+      "provinsi berdiri lebih dahulu lalu bersepakat membentuk negara",
+      "kedaulatan tetap satu di tangan negara, sedangkan daerah dibentuk dan diberi kewenangan oleh negara",
+      "pemerintah pusat tidak boleh mencampuri urusan yang sudah diserahkan kepada daerah",
+      "jumlah provinsi tidak dapat ditambah atau dikurangi lagi"
+    ],
+    ans: 2,
+    exp: "Rumusan “dibagi atas” menegaskan bentuk negara kesatuan: negara lebih dahulu ada dan kedaulatannya tidak terbagi, lalu wilayahnya dibagi menjadi daerah otonom. Rumusan “terdiri atas” lazim dipakai negara serikat, yang negara bagiannya memiliki kedaulatan asal."
+  },
+  {
+    id: "twk-pil-024", sub: "TWK", topic: "pilar",
+    q: "Di antara urusan pemerintahan berikut, yang dapat diserahkan kepada daerah karena <b>bukan</b> urusan pemerintahan absolut adalah …",
+    opts: ["politik luar negeri", "pertahanan", "yustisi", "pendidikan", "moneter dan fiskal nasional"],
+    ans: 3,
+    exp: "Urusan pemerintahan absolut yang sepenuhnya dipegang pemerintah pusat meliputi politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama. Pendidikan termasuk urusan konkuren yang dibagi antara pusat, provinsi, dan kabupaten/kota."
+  },
+  {
+    id: "twk-pil-025", sub: "TWK", topic: "pilar",
+    q: "Sebuah kabupaten berencana memungut biaya atas setiap barang yang masuk dari kabupaten lain untuk melindungi produk lokalnya. Dari sudut pandang Negara Kesatuan Republik Indonesia, rencana tersebut tidak tepat karena …",
+    opts: [
+      "kabupaten tidak berwenang memungut pajak dan retribusi apa pun",
+      "seluruh wilayah Indonesia merupakan satu kesatuan ekonomi sehingga daerah tidak boleh menghambat arus barang antardaerah",
+      "perlindungan produk lokal sepenuhnya merupakan urusan pemerintah provinsi",
+      "otonomi daerah hanya berlaku untuk urusan pendidikan dan kesehatan",
+      "setiap pungutan daerah harus disetujui lebih dahulu oleh kabupaten tetangga"
+    ],
+    ans: 1,
+    exp: "Dalam negara kesatuan, wilayah nasional adalah satu pasar. Daerah boleh memungut pajak dan retribusi yang diatur undang-undang, tetapi peraturan daerah dilarang menghambat lalu lintas barang dan jasa antardaerah."
+  },
+  {
+    id: "twk-pil-026", sub: "TWK", topic: "pilar",
+    q: "Negara mengakui Daerah Istimewa Yogyakarta, Aceh, dan provinsi-provinsi di Papua dengan pengaturan yang berbeda dari daerah lain. Pernyataan yang tepat mengenai hal itu adalah …",
+    opts: [
+      "daerah-daerah tersebut berstatus negara bagian dengan undang-undang dasar sendiri",
+      "pengaturan itu bertentangan dengan bentuk negara kesatuan sehingga bersifat sementara",
+      "daerah-daerah tersebut bebas dari pengawasan pemerintah pusat",
+      "kekhususan itu membolehkan daerah menjalankan politik luar negeri sendiri",
+      "kekhususan dan keistimewaan itu diakui konstitusi dan tetap berada dalam kerangka negara kesatuan"
+    ],
+    ans: 4,
+    exp: "Pasal 18B ayat (1) UUD NRI Tahun 1945 menyatakan negara mengakui dan menghormati satuan pemerintahan daerah yang bersifat khusus atau istimewa yang diatur dengan undang-undang. Kekhususan itu merupakan penghormatan atas keragaman daerah, bukan pemisahan dari negara kesatuan."
+  },
+  {
+    id: "twk-pil-027", sub: "TWK", topic: "pilar",
+    q: "Pada 1950 negara-negara bagian Republik Indonesia Serikat melebur kembali menjadi Negara Kesatuan Republik Indonesia, antara lain didorong oleh Mosi Integral Natsir. Peristiwa itu menunjukkan bahwa …",
+    opts: [
+      "bentuk negara kesatuan merupakan kehendak rakyat, sedangkan bentuk serikat dipandang tidak sesuai dengan cita-cita proklamasi",
+      "bentuk negara serikat gagal karena tidak diakui oleh dunia internasional",
+      "negara kesatuan dibentuk atas permintaan Belanda dalam Konferensi Meja Bundar",
+      "perubahan bentuk negara dilakukan melalui pemilihan umum pertama",
+      "sejak saat itu daerah tidak lagi memiliki pemerintahan sendiri"
+    ],
+    ans: 0,
+    exp: "Bentuk serikat hasil Konferensi Meja Bundar hanya bertahan beberapa bulan. Desakan rakyat di berbagai negara bagian dan Mosi Integral Natsir di parlemen mendorong kembalinya bentuk negara kesatuan pada 17 Agustus 1950."
+  },
+  {
+    id: "twk-pil-028", sub: "TWK", topic: "pilar",
+    q: "Pasal 1 ayat (1) UUD NRI Tahun 1945 berbunyi “Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.” Kata “kesatuan” dan “republik” dalam rumusan itu masing-masing menunjuk pada …",
+    opts: [
+      "bentuk pemerintahan dan sistem pemerintahan",
+      "sistem pemerintahan dan bentuk negara",
+      "bentuk negara dan bentuk pemerintahan",
+      "bentuk kedaulatan dan bentuk negara",
+      "sistem politik dan sistem hukum"
+    ],
+    ans: 2,
+    exp: "Kesatuan adalah bentuk negara (lawannya serikat), sedangkan republik adalah bentuk pemerintahan (lawannya monarki). Adapun sistem pemerintahan Indonesia adalah presidensial."
+  },
+  {
+    id: "twk-pil-029", sub: "TWK", topic: "pilar",
+    q: "Semboyan Bhinneka Tunggal Ika diambil dari …",
+    opts: [
+      "Kakawin Nagarakretagama karya Mpu Prapanca",
+      "Kakawin Sutasoma karya Mpu Tantular",
+      "Kakawin Arjunawiwaha karya Mpu Kanwa",
+      "Kakawin Bharatayuddha karya Mpu Sedah dan Mpu Panuluh",
+      "Kitab Pararaton"
+    ],
+    ans: 1,
+    exp: "Frasa itu berasal dari Kakawin Sutasoma yang ditulis Mpu Tantular pada masa Majapahit. Dalam naskah aslinya frasa tersebut menggambarkan kerukunan pemeluk Siwa dan Buddha, lalu dimaknai lebih luas sebagai persatuan bangsa yang majemuk."
+  },
+  {
+    id: "twk-pil-030", sub: "TWK", topic: "pilar",
+    q: "Dalam Kakawin Sutasoma, frasa Bhinneka Tunggal Ika dilanjutkan dengan “tan hana dharma mangrwa”. Makna lanjutan tersebut adalah …",
+    opts: [
+      "tidak ada bangsa yang lebih tinggi daripada bangsa lain",
+      "tidak ada kekuasaan tanpa persatuan",
+      "tidak ada perbedaan di antara manusia",
+      "tidak ada kebenaran yang mendua",
+      "tidak ada kemenangan tanpa pengorbanan"
+    ],
+    ans: 3,
+    exp: "“Tan hana dharma mangrwa” berarti tidak ada kebenaran (darma) yang mendua. Maknanya, jalan keyakinan boleh berbeda tetapi kebenaran yang dituju satu, sehingga perbedaan tidak menjadi alasan untuk terpecah."
+  },
+  {
+    id: "twk-pil-031", sub: "TWK", topic: "pilar",
+    q: "Sebuah instansi di ibu kota provinsi mewajibkan seluruh pegawai mengenakan pakaian adat setempat setiap Kamis. Beberapa pegawai yang berasal dari daerah lain menyampaikan keinginan untuk sesekali mengenakan pakaian adat daerahnya. Kebijakan pimpinan yang paling selaras dengan semangat Bhinneka Tunggal Ika adalah …",
+    opts: [
+      "mempertahankan kewajiban pakaian adat setempat karena pendatang harus menyesuaikan diri sepenuhnya",
+      "menghapus hari berpakaian adat agar tidak ada yang merasa dibedakan",
+      "mewajibkan seragam dinas yang sama setiap hari supaya semua pegawai tampak serupa",
+      "membebaskan pegawai dari daerah lain dari ketentuan itu dan meminta mereka memakai pakaian biasa",
+      "tetap mengadakan hari berpakaian adat dan membolehkan pegawai mengenakan pakaian adat daerah mana pun di Indonesia"
+    ],
+    ans: 4,
+    exp: "Bhinneka Tunggal Ika bukan penyeragaman dan bukan pula penghapusan identitas. Memberi ruang bagi ragam pakaian adat merawat budaya setempat sekaligus menghargai budaya daerah lain."
+  },
+  {
+    id: "twk-pil-032", sub: "TWK", topic: "pilar",
+    q: "Saat menyusun daftar peserta musyawarah perencanaan pembangunan desa, kepala desa menyadari bahwa kelompok warga pendatang dan pemeluk agama minoritas selama ini tidak pernah diundang. Langkah yang paling mencerminkan Bhinneka Tunggal Ika adalah …",
+    opts: [
+      "mengundang perwakilan semua kelompok warga agar usulan mereka ikut dipertimbangkan",
+      "tetap mengundang tokoh kelompok mayoritas saja karena merekalah yang paling memahami desa",
+      "menyelenggarakan musyawarah terpisah bagi kelompok minoritas dengan agenda yang berbeda",
+      "meminta kelompok minoritas menitipkan usulan kepada warga mayoritas",
+      "menunda musyawarah sampai jumlah setiap kelompok warga seimbang"
+    ],
+    ans: 0,
+    exp: "Persatuan dalam keberagaman menuntut setiap kelompok diperlakukan setara dan dilibatkan dalam keputusan bersama. Memisahkan atau mewakilkan suara kelompok kecil justru mempertahankan sekat."
+  },
+  {
+    id: "twk-pil-033", sub: "TWK", topic: "pilar",
+    q: "Negara menetapkan bahasa Indonesia sebagai bahasa pengantar pendidikan nasional, tetapi juga mendukung pengajaran dan pelestarian bahasa daerah. Kebijakan tersebut menunjukkan bahwa …",
+    opts: [
+      "bahasa daerah berkedudukan lebih tinggi daripada bahasa Indonesia di wilayahnya",
+      "bahasa Indonesia hanya dipakai untuk urusan pemerintahan pusat",
+      "keragaman budaya dipelihara sebagai kekayaan nasional dalam bingkai persatuan",
+      "setiap daerah bebas menetapkan bahasa resmi negara sendiri",
+      "bahasa daerah perlahan akan digantikan oleh bahasa Indonesia"
+    ],
+    ans: 2,
+    exp: "Pasal 32 ayat (2) UUD NRI Tahun 1945 menyatakan negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional, sedangkan Pasal 36 menetapkan bahasa Indonesia sebagai bahasa negara. Yang satu merawat keragaman, yang lain mempersatukan."
+  },
+  {
+    id: "twk-pil-034", sub: "TWK", topic: "pilar",
+    q: "Menjelang pemilihan kepala daerah, sebuah tim kampanye menyebarkan pesan agar warga tidak memilih calon tertentu semata-mata karena suku dan agamanya. Praktik tersebut bertentangan dengan Bhinneka Tunggal Ika karena …",
+    opts: [
+      "kampanye seharusnya hanya dilakukan oleh calon, bukan oleh tim",
+      "menjadikan perbedaan identitas sebagai alat untuk memecah belah warga",
+      "warga tidak boleh mempertimbangkan latar belakang calon sama sekali",
+      "pemilihan kepala daerah seharusnya ditentukan melalui musyawarah tokoh adat",
+      "perbedaan suku dan agama sebaiknya tidak dibicarakan di ruang publik"
+    ],
+    ans: 1,
+    exp: "Bhinneka Tunggal Ika menempatkan perbedaan suku dan agama sebagai kekayaan yang dipersatukan. Memakai identitas untuk menjatuhkan lawan mengubah perbedaan itu menjadi sumber permusuhan dan mengancam persatuan."
   }
 
 ]);

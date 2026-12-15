@@ -1,5 +1,5 @@
 /* SipalingASN — pembuat soal TIU figural (gambar SVG dibuat saat itu juga)
-   Serial, analogi gambar, penalaran matriks, dan ketidaksamaan.
+   Serial, analogi gambar, dan penalaran matriks.
    Semua gambar memakai currentColor sehingga mengikuti tema terang/gelap. */
 (function (root) {
   "use strict";
@@ -236,8 +236,9 @@
     });
   });
 
-  /* ================= KETIDAKSAMAAN ================= */
+  /* ================= BAHAN BERSAMA ================= */
 
+  /* bentuk asimetris untuk soal putaran dan cermin (dipakai js/gen-figural-2.js) */
   var GARIS = 'fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
   var GLIF = [
     '<path d="M34 18 V82 H70 M34 18 H52" ' + GARIS + "/>",
@@ -248,48 +249,6 @@
   function gGlif(g, rot, cermin) {
     return svg('<g transform="rotate(' + rot + " 50 50)" + (cermin ? " translate(100 0) scale(-1 1)" : "") + '">' + GLIF[g] + "</g>", "bentuk yang diputar");
   }
-  function hasilBeda(r, gambar, idxBeda, exp) {
-    var urut = r.shuffle(gambar.map(function (_, i) { return i; }));
-    return {
-      q: "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang <b>tidak</b> sekelompok adalah …",
-      opts: urut.map(function (i) { return { t: gambar[i], s: i === idxBeda ? 5 : 0 }; }),
-      exp: exp
-    };
-  }
-
-  reg("fig-beda", "beda-cermin", "Ketidaksamaan: putaran dan cermin", 2, function (r) {
-    var g = r.int(0, GLIF.length - 1), rots = r.sample([0, 45, 90, 135, 180, 225, 270, 315], 4);
-    var gambar = rots.map(function (x) { return gGlif(g, x, false); });
-    gambar.push(gGlif(g, r.pick([0, 45, 90, 135, 180, 225, 270, 315]), true));
-    return hasilBeda(r, gambar, 4, "Empat gambar adalah bentuk yang sama yang hanya diputar. Satu gambar merupakan bayangan cerminnya, sehingga tidak dapat diperoleh dengan memutar bentuk tersebut.");
-  });
-
-  function gTitik(k, n, rot) {
-    var s = bentuk(k, 50, 50, 43, 0, { rot: rot }), i, rad = n <= 1 ? 0 : n <= 5 ? 13 : 15, pusat = n >= 6 ? 1 : 0, luar = n - pusat;
-    if (pusat) s += '<circle cx="50" cy="50" r="4" fill="currentColor"/>';
-    for (i = 0; i < luar; i++) {
-      var a = (-90 + i * 360 / luar) * Math.PI / 180;
-      s += '<circle cx="' + f2(50 + rad * Math.cos(a)) + '" cy="' + f2(50 + rad * Math.sin(a)) + '" r="4" fill="currentColor"/>';
-    }
-    return svg(s, NAMA_BENTUK[k] + " dengan " + n + " titik");
-  }
-
-  reg("fig-beda", "beda-titik", "Ketidaksamaan: sisi dan titik", 1.5, function (r) {
-    var F = r.shuffle([{ k: 3, rot: 0 }, { k: 4, rot: 0 }, { k: 5, rot: 0 }, { k: 6, rot: 0 }, r.pick([{ k: 3, rot: 180 }, { k: 4, rot: 45 }, { k: 5, rot: 180 }])]);
-    var delta = r.pick([0, 0, -1, 1]), beda = r.int(0, 4), geser = r.bool() ? 1 : -1;
-    if (F[beda].k + delta + geser < 1) geser = 1;
-    var gambar = F.map(function (f, i) { return gTitik(f.k, f.k + delta + (i === beda ? geser : 0), f.rot); });
-    var aturan = delta === 0 ? "sama dengan jumlah sisi bangunnya" : delta > 0 ? "satu lebih banyak daripada jumlah sisi bangunnya" : "satu lebih sedikit daripada jumlah sisi bangunnya";
-    return hasilBeda(r, gambar, beda, "Pada empat gambar, jumlah titik " + aturan + ". Gambar yang berbeda adalah " + NAMA_BENTUK[F[beda].k] + " (" + F[beda].k + " sisi) dengan " + (F[beda].k + delta + geser) + " titik.");
-  });
-
-  reg("fig-beda", "beda-dalam", "Ketidaksamaan: bentuk dalam dan luar", 1.5, function (r) {
-    var luar = r.shuffle([0, 3, 4, 5, 6]), isi = r.shuffle([1, 1, 1, 0, 0]), beda = r.int(0, 4);
-    var lain = r.pick([0, 3, 4, 5, 6].filter(function (v) { return v !== luar[beda]; }));
-    var gambar = luar.map(function (o, i) { return gDua({ o: o, of: 0, i: i === beda ? lain : o, ifl: isi[i], sz: 1 }); });
-    return hasilBeda(r, gambar, beda, "Pada empat gambar, bentuk di dalam sama dengan bentuk luarnya (warna isi tidak menentukan). Pada gambar yang berbeda, " + NAMA_BENTUK[luar[beda]] + " berisi " + NAMA_BENTUK[lain] + ".");
-  });
-
   function gKisi(bits) {
     var s = "";
     for (var i = 0; i < 9; i++) {
@@ -297,25 +256,6 @@
     }
     return svg(s, "kisi 3 kali 3");
   }
-
-  reg("fig-beda", "beda-simetri", "Ketidaksamaan: simetri", 1.5, function (r) {
-    return ulang(function () {
-      var c = r.pick([3, 4, 5]), sim = [], tak = [];
-      for (var m = 0; m < 512; m++) {
-        var bits = [], jum = 0, i;
-        for (i = 0; i < 9; i++) { bits.push((m >> i) & 1); jum += (m >> i) & 1; }
-        if (jum !== c) continue;
-        var lr = bits[0] === bits[2] && bits[3] === bits[5] && bits[6] === bits[8];
-        var tb = bits[0] === bits[6] && bits[1] === bits[7] && bits[2] === bits[8];
-        var tengahSaja = !bits[0] && !bits[3] && !bits[6];
-        if (lr && !tengahSaja) sim.push(bits); else if (!lr && !tb) tak.push(bits);
-      }
-      if (sim.length < 4 || !tak.length) return null;
-      var gambar = r.sample(sim, 4).map(gKisi);
-      gambar.push(gKisi(r.pick(tak)));
-      return hasilBeda(r, gambar, 4, "Empat gambar simetris terhadap garis tegak di tengah: kolom kiri dan kolom kanan selalu sama. Gambar yang berbeda tidak memiliki simetri itu, walaupun jumlah kotak hitamnya sama (" + c + ").");
-    });
-  });
 
   /* alat bantu yang dipakai ulang oleh js/gen-figural-2.js */
   CPNS.alat = CPNS.alat || {};

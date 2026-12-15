@@ -22,7 +22,7 @@
   }
   function hapus(k) { try { if (ls) ls.removeItem(P + k); else delete mem[k]; } catch (e) { /* abaikan */ } }
 
-  var BAWAAN = { tema: "auto", kisi: "2026", laju: true };
+  var BAWAAN = { tema: "auto", laju: true };
   var MAKS_RIWAYAT = 60, MAKS_DETAIL = 6;
 
   var S = (CPNS.store = {

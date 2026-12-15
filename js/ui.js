@@ -122,12 +122,12 @@
   }
 
   function panelBeranda(riw) {
-    var h = "", atur = S.atur();
+    var h = "";
     if (!riw.length) {
       h += '<div class="panel-judul"><h2>Susunan SKD</h2><span class="redup mono" style="font-size:.8125rem">110 soal · 100 menit</span></div><div class="peta">';
       CPNS.URUTAN.forEach(function (k) {
         var info = CPNS.SUB[k], n = 0, titik = "";
-        info.topik.forEach(function (t) { n += CPNS.jatah(t, atur.kisi); });
+        info.topik.forEach(function (t) { n += t.n; });
         for (var i = 0; i < n; i++) titik += '<span class="titik"></span>';
         h += '<div class="peta-sub"><div class="peta-kepala"><span><b>' + k + "</b> " + esc(info.nama) + '</span><span class="redup mono">' + n + " soal</span></div>" +
           '<div class="titik-baris" aria-hidden="true">' + titik + "</div>" +
@@ -177,16 +177,16 @@
   }
 
   function segarkanMulai() {
-    var racik = $("#racik"), tombol = $("#tb-mulai"), cat = $("#cat-mulai"), atur = S.atur();
+    var racik = $("#racik"), tombol = $("#tb-mulai"), cat = $("#cat-mulai");
     if (!tombol) return;
     racik.hidden = pilih.mode !== "latihan";
     tombol.disabled = false;
     if (pilih.mode === "simulasi") {
       tombol.textContent = "Mulai simulasi";
-      cat.textContent = "Kisi-kisi " + atur.kisi + " · 30 TWK, 35 TIU, 45 TKP · ambang 65 / 80 / 166";
+      cat.textContent = "Kisi-kisi " + CPNS.KISI + " · 30 TWK, 35 TIU, 45 TKP · ambang 65 / 80 / 166";
     } else if (pilih.mode === "sprint") {
       tombol.textContent = "Mulai sprint";
-      cat.textContent = "Kisi-kisi " + atur.kisi + " · 6 TWK, 7 TIU, 9 TKP";
+      cat.textContent = "Kisi-kisi " + CPNS.KISI + " · 6 TWK, 7 TIU, 9 TKP";
     } else {
       var pl = daftarPilihan(), dtk = 0;
       tombol.textContent = "Mulai latihan";
@@ -245,7 +245,7 @@
     });
   };
   kirim.mulai = function (f) {
-    var cfg = { mode: pilih.mode, kisi: S.atur().kisi };
+    var cfg = { mode: pilih.mode, kisi: CPNS.KISI };
     if (pilih.mode === "latihan") {
       cfg.pilihan = daftarPilihan(); cfg.n = pilih.n; cfg.langsung = pilih.langsung; cfg.berwaktu = pilih.berwaktu;
       if (!cfg.pilihan.length) return;
@@ -592,7 +592,7 @@
         : '<span class="putusan belum">Belum lolos: ' + r.kurang.map(function (k) { return k + " kurang " + (CPNS.SUB[k].ambang - r.sub[k].skor); }).join(", ") + "</span>";
     } else putusan = '<span class="putusan netral">' + persen(r.total, r.maks) + "% dari nilai maksimal paket ini</span>";
     var h = '<div class="halaman"><div class="hasil-atas"><div><p class="label">Hasil · ' + esc(r.nama) + '</p><div class="skor-besar" style="margin:8px 0 12px">' + r.total + "<small>/ " + r.maks + "</small></div>" + putusan +
-      '<div class="hasil-meta"><span>' + tgl(r.waktu) + '</span><span>Kode paket <b class="mono">' + esc(r.kode) + "</b></span><span>Waktu " + mmss(r.pakai) + (r.berwaktu === false ? "" : " dari " + mmss(r.durasi)) + "</span><span>Kisi-kisi " + esc(r.kisi) + "</span></div></div>" +
+      '<div class="hasil-meta"><span>' + tgl(r.waktu) + '</span><span>Kode paket <b class="mono">' + esc(r.kode) + "</b></span><span>Waktu " + mmss(r.pakai) + (r.berwaktu === false ? "" : " dari " + mmss(r.durasi)) + "</span></div></div>" +
       '<div class="hasil-aksi"><button type="button" class="tb" data-aksi="ulang" data-id="' + esc(r.id) + '">Ulangi paket ini</button><button type="button" class="tb tb-utama" data-aksi="baru" data-id="' + esc(r.id) + '">Paket baru</button></div></div><div class="tiga">';
     CPNS.URUTAN.forEach(function (k) { if (r.sub[k] && r.sub[k].n) h += kartuSub(k, r.sub[k], r.penuh); });
     h += '</div><section class="bagian"><header><h2>Ketepatan dan laju per materi</h2></header>' + tabelTopik(r) + "</section>" +
@@ -611,8 +611,13 @@
   function mulaiDariRiwayat(id, samaKode) {
     var r = S.riwayat().filter(function (x) { return x.id === id; })[0];
     if (!r) return;
-    var cfg = { mode: r.mode, kisi: r.kisi };
-    if (r.mode === "latihan") { cfg.pilihan = r.cfg.pilihan; cfg.n = r.cfg.n; cfg.langsung = r.cfg.langsung; cfg.berwaktu = r.cfg.berwaktu; }
+    var cfg = { mode: r.mode, kisi: CPNS.KISI };
+    if (r.mode === "latihan") {
+      /* materi yang sudah dihapus dari kisi-kisi dilewati */
+      cfg.pilihan = r.cfg.pilihan.filter(function (p) { return CPNS.adaTopik(p.sub, p.key); });
+      cfg.n = r.cfg.n; cfg.langsung = r.cfg.langsung; cfg.berwaktu = r.cfg.berwaktu;
+      if (!cfg.pilihan.length) { pilih.mode = "latihan"; location.hash = "#/"; return; }
+    }
     mulai(cfg, samaKode ? r.kode : "");
   }
   aksi.ulang = function (t) { mulaiDariRiwayat(t.getAttribute("data-id"), true); };
@@ -751,7 +756,6 @@
     };
     baca.readAsText(file);
   };
-  ubah.kisi = function (t) { S.setAtur({ kisi: t.value }); pesanBank = null; halBank(); };
   ubah.tema = function (t) { S.setAtur({ tema: t.value }); pasangTema(t.value); };
   ubah.laju = function (t) { S.setAtur({ laju: t.checked }); };
 
@@ -762,14 +766,14 @@
   }
 
   function halBank() {
-    var atur = S.atur(), isi = E.isiBank(), kustom = S.kustom(), nBank = CPNS.bank.items.length, nGen = CPNS.gen.list.length;
+    var atur = S.atur(), isi = E.isiBank(), kustom = S.kustom(), nBank = CPNS.bank.items.length, nGen = 0;
+    isi.forEach(function (g) { g.topik.forEach(function (t) { nGen += t.gen.length; }); });
     var h = '<div class="halaman"><div class="kepala-halaman"><div><h1>Bank soal</h1><p>' + nBank + " soal tersimpan · " + nGen + " pembuat soal otomatis</p></div></div>" +
       '<div class="dua"><div class="tumpuk" style="--jarak:24px"><div class="lembar tabel-gulung"><table class="tabel"><thead><tr><th>Materi</th><th class="kanan">Per simulasi</th><th class="kanan">Bank</th><th>Pembuat otomatis</th></tr></thead><tbody>';
     isi.forEach(function (g) {
       h += '<tr class="sub-baris"><td colspan="4">' + g.sub + " · " + esc(CPNS.SUB[g.sub].nama) + "</td></tr>";
       g.topik.forEach(function (t) {
-        var jatah = CPNS.jatah(t, atur.kisi);
-        h += "<tr><td>" + esc(t.nama) + '</td><td class="kanan">' + (jatah || '<span class="redup">latihan saja</span>') + '</td><td class="kanan">' + (t.bank || '<span class="redup">–</span>') + '</td><td class="gen-daftar">' +
+        h += "<tr><td>" + esc(t.nama) + '</td><td class="kanan">' + t.n + '</td><td class="kanan">' + (t.bank || '<span class="redup">–</span>') + '</td><td class="gen-daftar">' +
           (t.gen.length ? t.gen.map(function (x) { return esc(x.nama); }).join(", ") : "–") + "</td></tr>";
       });
     });
@@ -778,7 +782,6 @@
       h += '<div class="pesan galat"><b>' + CPNS.bank.galat.length + " soal di berkas data dilewati karena formatnya salah:</b><br>" + CPNS.bank.galat.slice(0, 8).map(esc).join("<br>") + "</div>";
     }
     h += '</div><div class="tumpuk" style="--jarak:24px"><section class="lembar isi-lembar"><h2 style="margin-bottom:16px">Pengaturan</h2>' +
-      '<div class="atur-baris"><div>Kisi-kisi<small>2026: induktif, matriks · 2024: analogi kata, ketidaksamaan</small></div>' + ruas("kisi", atur.kisi, [["2026", "2026"], ["2024", "2024"]]) + "</div>" +
       '<div class="atur-baris"><div>Penunjuk laju per soal</div><label class="centang"><input type="checkbox" data-ubah="laju"' + (atur.laju ? " checked" : "") + "> Tampilkan</label></div>" +
       '<div class="atur-baris"><div>Tema</div>' + ruas("tema", atur.tema, [["auto", "Otomatis"], ["terang", "Terang"], ["gelap", "Gelap"]]) + "</div></section></div></div>" +
       '<section class="bagian"><header><h2>Soal buatan sendiri</h2><p>' + kustom.length + " soal</p></header>" +

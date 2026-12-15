@@ -17,27 +17,24 @@
         { key: "nasionalisme", nama: "Nasionalisme", n: 6 },
         { key: "integritas", nama: "Integritas", n: 6 },
         { key: "belanegara", nama: "Bela Negara", n: 6 },
-        { key: "pilar", nama: "Pilar Negara (Empat Konsensus)", n: 6 },
+        { key: "pilar", nama: "Empat Konsensus Kebangsaan", n: 6 },
         { key: "bahasa", nama: "Bahasa Indonesia", n: 6 }
       ]
     },
     TIU: {
       nama: "Tes Intelegensia Umum", maks: 175, ambang: 80, target: 75,
-      /* n = kisi-kisi 2026 (penalaran induktif & matriks menggantikan analogi verbal &
-         ketidaksamaan gambar); n24 = kisi-kisi 2024. Topik ber-n 0 tetap bisa dilatih. */
+      /* kisi-kisi 2026: analogi kata dan ketidaksamaan gambar sudah dihapus */
       topik: [
-        { key: "silogisme", nama: "Silogisme", n: 4, n24: 4 },
-        { key: "induktif", nama: "Penalaran Induktif", n: 4, n24: 0 },
-        { key: "analogi", nama: "Analogi Verbal", n: 0, n24: 4 },
-        { key: "analitis", nama: "Analitis", n: 5, n24: 5 },
-        { key: "berhitung", nama: "Berhitung", n: 4, n24: 4 },
-        { key: "deret", nama: "Deret Angka", n: 4, n24: 4 },
-        { key: "pk", nama: "Perbandingan Kuantitatif", n: 4, n24: 4 },
-        { key: "cerita", nama: "Soal Cerita", n: 4, n24: 4 },
-        { key: "fig-serial", nama: "Figural: Serial", n: 2, n24: 2 },
-        { key: "fig-analogi", nama: "Figural: Analogi", n: 2, n24: 2 },
-        { key: "fig-matriks", nama: "Figural: Matriks", n: 2, n24: 0 },
-        { key: "fig-beda", nama: "Figural: Ketidaksamaan", n: 0, n24: 2 }
+        { key: "silogisme", nama: "Silogisme", n: 4 },
+        { key: "induktif", nama: "Penalaran Induktif", n: 4 },
+        { key: "analitis", nama: "Analitis", n: 5 },
+        { key: "berhitung", nama: "Berhitung", n: 4 },
+        { key: "deret", nama: "Deret Angka", n: 4 },
+        { key: "pk", nama: "Perbandingan Kuantitatif", n: 4 },
+        { key: "cerita", nama: "Soal Cerita", n: 4 },
+        { key: "fig-serial", nama: "Figural: Serial", n: 2 },
+        { key: "fig-analogi", nama: "Figural: Analogi", n: 2 },
+        { key: "fig-matriks", nama: "Figural: Penalaran Matriks", n: 2 }
       ]
     },
     TKP: {
@@ -46,7 +43,7 @@
         { key: "pelayanan", nama: "Pelayanan Publik", n: 8 },
         { key: "jejaring", nama: "Jejaring Kerja", n: 7 },
         { key: "sosbud", nama: "Sosial Budaya", n: 7 },
-        { key: "tik", nama: "Adaptasi Teknologi Informasi", n: 8 },
+        { key: "tik", nama: "Adaptasi Perkembangan TIK", n: 8 },
         { key: "profesional", nama: "Profesionalisme", n: 8 },
         { key: "antiradikal", nama: "Anti Radikalisme", n: 7 }
       ]
@@ -54,9 +51,11 @@
   };
   CPNS.URUTAN = ["TWK", "TIU", "TKP"];
 
-  /* jumlah soal sebuah topik menurut kisi-kisi yang dipilih ("2026" atau "2024") */
-  CPNS.jatah = function (t, kisi) {
-    return kisi === "2024" && t.n24 != null ? t.n24 : t.n;
+  /* satu-satunya kisi-kisi yang dipakai; tetap ikut dalam benih paket agar kode lama menghasilkan soal yang sama */
+  CPNS.KISI = "2026";
+
+  CPNS.adaTopik = function (sub, key) {
+    return !!(CPNS.SUB[sub] && CPNS.SUB[sub].topik.some(function (x) { return x.key === key; }));
   };
 
   CPNS.namaTopik = function (sub, key) {

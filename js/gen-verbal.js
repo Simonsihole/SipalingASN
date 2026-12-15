@@ -1,5 +1,5 @@
 /* SipalingASN — pembuat soal TIU verbal
-   Analogi, silogisme, penalaran induktif, penalaran analitis.
+   Silogisme, penalaran induktif, penalaran analitis.
    Bahan kata dan tema diambil dari data/tabel-tiu.js. */
 (function (root) {
   "use strict";
@@ -19,55 +19,6 @@
   }
   function kal(s) { return U.cap(s) + "."; }
   function premis(list) { return '<div class="premis">' + list.map(kal).join("<br>") + "</div>"; }
-
-  /* ================= ANALOGI ================= */
-
-  /* hubungan yang terlalu mirip tidak dipakai sebagai pengecoh satu sama lain */
-  var MIRIP = {
-    "profesi-tempat": ["pengemudi-kendaraan"],
-    "pengemudi-kendaraan": ["profesi-tempat", "profesi-alat"],
-    "profesi-alat": ["pengemudi-kendaraan"],
-    "sinonim": ["tingkatan"], "tingkatan": ["sinonim"]
-  };
-  function isi(ket, a, b) { return ket.replace("{a}", a).replace("{b}", b); }
-  function pasang(p) { return p[0] + " : " + p[1]; }
-  function bersinggungan(p, q) { return p[0] === q[0] || p[0] === q[1] || p[1] === q[0] || p[1] === q[1]; }
-
-  reg("analogi", "analogi-pasangan", "Analogi pasangan kata", 3, function (r) {
-    return ulang(function () {
-      var R = r.pick(T.analogi), dua = r.sample(R.pasangan, 2), stem = dua[0], benar = dua[1];
-      if (bersinggungan(stem, benar)) return null;
-      var salah = [];
-      if (!R.simetris && r.bool(0.6)) {
-        var cand = R.pasangan.filter(function (p) { return p !== stem && p !== benar && !bersinggungan(p, stem); });
-        if (cand.length) { var t = r.pick(cand); salah.push(t[1] + " : " + t[0]); }
-      }
-      r.shuffle(T.analogi).forEach(function (x) {
-        if (x === R || salah.length >= 4 || (MIRIP[R.rel] || []).indexOf(x.rel) >= 0) return;
-        var p = r.pick(x.pasangan);
-        if (!bersinggungan(p, stem) && !bersinggungan(p, benar)) salah.push(pasang(p));
-      });
-      return {
-        q: 'Pasangan kata yang hubungannya paling sepadan dengan pasangan berikut adalah …<div class="kata">' + pasang(stem) + "</div>",
-        opts: U.pilihan(r, pasang(benar), salah),
-        exp: kal(isi(R.ket, stem[0], stem[1])) + " Hubungan yang sama terdapat pada " + pasang(benar) + ": " + isi(R.ket, benar[0], benar[1]) + ". Perhatikan juga urutannya, karena pasangan yang terbalik tidak sepadan."
-      };
-    });
-  });
-
-  reg("analogi", "analogi-kata", "Analogi melengkapi kata", 2, function (r) {
-    return ulang(function () {
-      var R = r.pick(T.analogi.filter(function (x) { return x.tunggal; }));
-      var s = r.shuffle(R.pasangan), stem = s[0], target = s[1];
-      var salah = s.slice(2).map(function (p) { return p[1]; });
-      if (salah.length < 4) return null;
-      return {
-        q: 'Kata yang tepat untuk melengkapi analogi berikut adalah …<div class="kata">' + stem[0] + " : " + stem[1] + " = " + target[0] + " : …</div>",
-        opts: U.pilihan(r, target[1], salah),
-        exp: kal(isi(R.ket, stem[0], stem[1])) + " Dengan hubungan yang sama, " + isi(R.ket, target[0], target[1]) + "."
-      };
-    });
-  });
 
   /* ================= SILOGISME ================= */
 
